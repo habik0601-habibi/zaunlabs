@@ -1,0 +1,38 @@
+/* Homepage work panels. Small screens swipe through them; wide screens open one at a time.
+   The panels touch, so the line reads as one line across all five. */
+.work-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 28px; scrollbar-width: none; box-shadow: 0 24px 60px -30px rgba(0, 51, 102, .45) }
+.work-row::-webkit-scrollbar { display: none }
+.work-panel { position: relative; flex: 0 0 min(86%, 520px); scroll-snap-align: start; overflow: hidden; display: flex; flex-direction: column; padding: 26px 24px 194px }
+.work-line { position: absolute; overflow: visible; left: 0; bottom: 0; width: 100%; height: 200px; transition: transform .5s cubic-bezier(.22, .61, .36, 1) }
+.work-name h3 { font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em }
+.work-name p { font-size: 15px; font-weight: 600; line-height: 1.35; margin-top: 4px }
+.work-more { display: contents }
+.work-more p { font-size: 17px; line-height: 1.5; margin: 14px 0 18px; min-height: 4.5em }
+.work-more a { order: 1; position: relative; align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 20px; border-radius: 12px; font-weight: 700; font-size: 16px }
+.work-more a:hover { filter: brightness(1.15) }
+.work-more a:focus-visible, .work-cover:focus-visible { outline: 3px solid currentColor; outline-offset: -5px }
+.work-panel img { position: relative; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(10, 25, 60, .55) }
+.work-cover { display: none }
+
+@media (min-width: 1200px) {
+  .work-row { --shut: 136px; container-type: inline-size; overflow: hidden; height: 510px }
+  .work-panel { display: block; flex: 0 0 var(--shut); padding: 0; transition: flex-basis .5s cubic-bezier(.22, .61, .36, 1) }
+  .work-panel.is-open { flex-basis: calc(100cqw - 4 * var(--shut)) }
+  .work-name { position: absolute; left: 14px; top: 28px; width: 104px; transition: left .5s cubic-bezier(.22, .61, .36, 1) }
+  .work-name h3 { font-size: 16px; white-space: nowrap; transform-origin: 0 0; transition: transform .5s cubic-bezier(.22, .61, .36, 1) }
+  .work-name p { font-size: 14px; transition: transform .5s cubic-bezier(.22, .61, .36, 1) }
+  .is-open .work-name { left: 32px; width: 220px }
+  .is-open .work-name h3 { transform: scale(2) }
+  .is-open .work-name p { transform: translateY(22px) }
+  .is-open .work-line { transform: translateX(23px) }
+  .work-more { display: block; position: absolute; left: 32px; top: 116px; width: 224px }
+  .work-more p { min-height: 0 }
+  .work-more a { margin: 0 }
+  .work-panel img { position: absolute; top: 28px; left: 286px; width: calc(100cqw - 4 * var(--shut) - 286px - 32px) }
+  .work-more, .work-panel img { opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s }
+  .is-open .work-more, .is-open img { opacity: 1; visibility: visible; transition: opacity .35s .2s, visibility 0s }
+  .work-cover { display: block; position: absolute; inset: 0; width: 100% }
+  .is-open .work-cover { display: none }
+}
+
+@media (prefers-reduced-motion: reduce) { .work-row * { transition: none !important } }

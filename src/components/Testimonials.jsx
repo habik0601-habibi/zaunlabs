@@ -34,7 +34,7 @@ export default function Testimonials() {
         title="Trusted by the businesses we've built for"
         description="We ship high-performance web applications and autonomous AI workflows that capture leads and cut manual work. See what our partners have to say."
         ctaText="See Our Work"
-        ctaHref="#contact"
+        ctaHref="/work/"
         className="text-[#003366]"
       />
     </div>

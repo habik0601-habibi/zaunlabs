@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 
-export default function Navbar() {
+/** `home` is where the homepage sections live: '' on the homepage itself, '/' on any other page. */
+export default function Navbar({ home = '' }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -12,18 +13,19 @@ export default function Navbar() {
   }, [])
 
   const navLinks = [
-    { name: 'Home',         href: '#home' },
-    { name: 'Process',      href: '#process' },
-    { name: 'Services',     href: '#services' },
-    { name: 'About',        href: '#about' },
-    { name: 'Testimonials', href: '#testimonials' },
-    { name: 'Contact',      href: '#contact' },
+    { name: 'Home',         href: `${home}#home` },
+    { name: 'Work',         href: '/work/' },
+    { name: 'Process',      href: `${home}#process` },
+    { name: 'Services',     href: `${home}#services` },
+    { name: 'About',        href: `${home}#about` },
+    { name: 'Testimonials', href: `${home}#testimonials` },
+    { name: 'Contact',      href: `${home}#contact` },
   ]
 
-  // A rotation into landscape can cross the md breakpoint while the sheet is
+  // A rotation into landscape can cross the lg breakpoint while the sheet is
   // open, leaving it floating over the desktop bar.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1024px)')
     const onChange = (e) => { if (e.matches) setMobileMenuOpen(false) }
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
@@ -47,7 +49,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 sm:py-3">
           
           {/* ── LOGO ── */}
-          <a href="#home" className="flex items-center justify-center group flex-shrink-0 w-32 sm:w-40 h-10 sm:h-12 overflow-hidden">
+          <a href={`${home}#home`} className="flex items-center justify-center group flex-shrink-0 w-32 sm:w-40 h-10 sm:h-12 overflow-hidden">
             <img
               src="/logo_blue.png"
               alt="Zaunlabs Logo"
@@ -56,12 +58,12 @@ export default function Navbar() {
           </a>
 
           {/* ── Desktop Nav ── */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden lg:flex items-center space-x-1">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="px-4 py-2 text-sm font-semibold rounded-full transition-all duration-200
+                className="px-3 xl:px-4 py-2 text-sm font-semibold whitespace-nowrap rounded-full transition-all duration-200
                            hover:bg-white/60 hover:shadow-sm"
                 style={{ color: '#003366' }}
               >
@@ -71,10 +73,10 @@ export default function Navbar() {
           </nav>
 
           {/* ── CTA ── */}
-          <div className="hidden md:flex items-center">
+          <div className="hidden lg:flex items-center">
             <a
-              href="#contact"
-              className="flex items-center space-x-1.5 px-6 py-2.5 rounded-full font-bold text-sm text-white
+              href={`${home}#contact`}
+              className="flex items-center space-x-1.5 px-5 xl:px-6 py-2.5 rounded-full font-bold text-sm text-white whitespace-nowrap
                          shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
               style={{ background: 'linear-gradient(135deg, #005498, #0077cc)' }}
             >
@@ -86,7 +88,7 @@ export default function Navbar() {
           {/* ── Mobile Toggle ── */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full bg-white/50 border border-white/50 hover:bg-white/80 transition-colors"
+            className="lg:hidden p-2 rounded-full bg-white/50 border border-white/50 hover:bg-white/80 transition-colors"
             style={{ color: '#003366' }}
             aria-label="Toggle menu"
           >
@@ -110,7 +112,7 @@ export default function Navbar() {
             ))}
             <div className="pt-3 pb-1">
               <a
-                href="#contact"
+                href={`${home}#contact`}
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl
                            text-white font-bold text-sm shadow-md"

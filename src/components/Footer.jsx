@@ -1,21 +1,22 @@
 import React from 'react'
 import { Github, Linkedin, Twitter, ArrowUpRight, Sparkles, Mail } from 'lucide-react'
 
-export default function Footer() {
+export default function Footer({ home = '' }) {
   const currentYear = new Date().getFullYear()
 
   const footerLinks = {
     services: [
-      { label: 'Custom Web Apps', href: '#services' },
-      { label: 'AI Automation & Agents', href: '#services' },
-      { label: 'LLM Chatbots', href: '#services' },
-      { label: 'Workflow Automation', href: '#services' },
+      { label: 'Custom Web Apps', href: `${home}#services` },
+      { label: 'AI Automation & Agents', href: `${home}#services` },
+      { label: 'LLM Chatbots', href: `${home}#services` },
+      { label: 'Workflow Automation', href: `${home}#services` },
     ],
     company: [
-      { label: 'About Us', href: '#about' },
-      { label: 'Our Process', href: '#process' },
-      { label: 'Testimonials', href: '#testimonials' },
-      { label: 'Contact', href: '#contact' },
+      { label: 'Our Work', href: '/work/' },
+      { label: 'About Us', href: `${home}#about` },
+      { label: 'Our Process', href: `${home}#process` },
+      { label: 'Testimonials', href: `${home}#testimonials` },
+      { label: 'Contact', href: `${home}#contact` },
     ],
     social: [
       { label: 'GitHub', href: 'https://github.com/', icon: Github },
@@ -42,7 +43,7 @@ export default function Footer() {
             </p>
           </div>
           <a
-            href="#contact"
+            href={`${home}#contact`}
             className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-400
                        text-white font-extrabold text-sm whitespace-nowrap
                        shadow-[0_8px_30px_rgba(74,144,217,0.3)]
