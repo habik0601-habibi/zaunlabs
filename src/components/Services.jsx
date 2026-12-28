@@ -1,5 +1,5 @@
 import React from 'react'
-import { Code2, Bot, CheckCircle2, ArrowUpRight, Sparkles } from 'lucide-react'
+import { Code2, Bot, CheckCircle2, ArrowUpRight } from 'lucide-react'
 import { BorderBeamPanel } from './ui/motiq-border-beam-panel'
 
 export default function Services() {
@@ -40,56 +40,17 @@ export default function Services() {
   ]
 
   return (
-    <section
-      id="services"
-      className="py-14 sm:py-20 md:py-28 relative border-t border-blue-200/70"
-      /* Deliberately a step LIGHTER than the #D6ECFF above it, so the top edge
-         reads as a real boundary rather than a continuation. The bottom still
-         fades back to #D6ECFF to meet Contact seamlessly. */
-      style={{
-        background:
-          'linear-gradient(180deg, #F6FAFF 0%, #ECF4FE 55%, #E4EFFB 88%, #D6ECFF 100%)',
-        boxShadow: 'inset 0 14px 28px -22px rgba(26, 74, 138, 0.45)',
-      }}
-    >
-      {/* Lit hairline along the seam */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(74,144,217,0.55) 30%, rgba(16,185,129,0.45) 50%, rgba(74,144,217,0.55) 70%, transparent 100%)',
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full
-                          border border-blue-200 bg-blue-50 text-blue-600
-                          text-[10px] font-mono font-medium tracking-[0.16em] uppercase">
-            <Sparkles className="w-3.5 h-3.5" /> Specialized Capabilities
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-blue-950 tracking-tight">
-            Two core engines for{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">
-              modern digital growth
-            </span>
-            .
-          </h2>
-          <p className="text-blue-800/70 text-base sm:text-lg">
-            We specialize strictly in high-converting web engineering and autonomous AI automation.
-          </p>
-        </div>
-
+    <section id="services" className="part services">
+      <h2>Two services on one line</h2>
+      <p className="lead">We specialize in high-converting web engineering and autonomous AI automation. Take one, or have us join them up.</p>
+      <div className="fork" data-at="fork" />
         {/* Service Cards — twin beam panels, side by side */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8 lg:gap-10 items-stretch">
+        <div className="two">
           {services.map((service) => {
             const Icon = service.icon
             return (
+              <div key={service.id} data-at={service.id === 'web-dev' ? 'web' : 'ai'}>
               <BorderBeamPanel
-                key={service.id}
                 className="h-full w-full border-white/10 bg-[rgba(13,40,81,0.82)] p-0
                            backdrop-blur-xl shadow-[0_24px_80px_-24px_rgba(8,23,46,0.8)]"
                 beams={2}
@@ -113,7 +74,7 @@ export default function Services() {
                       </div>
                     </div>
 
-                    <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
+                    <h3 className="!text-white text-xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
                       {service.title}
                     </h3>
                     <p className="text-sm sm:text-base text-blue-100/70 mb-8 leading-relaxed">
@@ -140,7 +101,8 @@ export default function Services() {
                       <span className="text-sm font-bold text-white">Custom Scope • Get a Quote</span>
                     </div>
                     <a
-                      href={`#contact?service=${encodeURIComponent(service.targetService)}`}
+                      href="#contact"
+                      onClick={() => window.dispatchEvent(new CustomEvent('choose-service', { detail: service.targetService }))}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2
                                  rounded-xl bg-gradient-to-r from-blue-500 to-blue-400 px-6 py-3
                                  text-sm font-extrabold text-white
@@ -155,21 +117,10 @@ export default function Services() {
                   </div>
                 </div>
               </BorderBeamPanel>
+              </div>
             )
           })}
         </div>
-
-        <div className="mt-12 max-w-3xl mx-auto rounded-2xl border border-blue-200 bg-blue-50/70
-                        p-5 text-center backdrop-blur-xl">
-          <p className="text-sm text-blue-800">
-            Need both?{' '}
-            <a href="#contact" className="font-bold text-blue-600 hover:text-blue-800 transition-colors">
-              Tell us about your custom project →
-            </a>
-          </p>
-        </div>
-
-      </div>
     </section>
   )
 }

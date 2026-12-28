@@ -120,15 +120,6 @@ body {
    so the desktop rendering is untouched.
    ===================================================== */
 
-/* 100vh on a phone includes the browser chrome, so a 100vh hero is taller
-   than the visible viewport and jumps as the URL bar hides. svh is the
-   small-viewport unit — guarded by @supports so older engines keep 100vh. */
-@supports (height: 100svh) {
-  @media (max-width: 767px) {
-    #home { height: 100svh !important; }
-  }
-}
-
 @media (max-width: 767px) {
   /* Large blur radii are expensive to composite on mid-range phones, and the
      cards sit on flat backgrounds where the difference is barely visible. */

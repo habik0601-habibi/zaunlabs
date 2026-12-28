@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import './work.css'
 
 // One line runs through all five panels. It enters and leaves each at the same height,
@@ -51,18 +50,11 @@ export default function Work() {
   const [open, setOpen] = useState(0)
 
   return (
-    <section id="work" className="py-16 sm:py-24 md:py-28 relative overflow-hidden" style={{ background: 'linear-gradient(180deg, #D6ECFF 0%, #f4f9ff 100%)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#003366] tracking-tight mb-4 sm:mb-6">
-            Try our work before you hire us
-          </h2>
-          <p className="text-base sm:text-lg text-[#004070]/80 max-w-2xl mx-auto leading-relaxed">
-            Five demos, all working. Open one and use it, no sign-up needed.
-          </p>
-        </div>
+    <section id="work" className="part work">
+      <h2 data-at="words">Try our work before you hire us</h2>
+      <p className="lead">Five demos, all working. Open one and use it, no sign-up needed.</p>
 
-        <ul className="work-row">
+        <div className="row" data-at="strip"><ul className="work-row">
           {PROJECTS.map((p, i) => (
             <li
               key={p.id}
@@ -88,20 +80,9 @@ export default function Work() {
               <button type="button" className="work-cover" aria-expanded={open === i} aria-label={`Show ${p.name}`} onClick={() => setOpen(i)} />
             </li>
           ))}
-        </ul>
+        </ul></div>
 
-        <div className="mt-10 sm:mt-12 flex flex-col items-center gap-4 text-center">
-          <a
-            href="/work/"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm text-white
-                       shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
-            style={{ background: 'linear-gradient(135deg, #005498, #0077cc)' }}
-          >
-            See the full portfolio <ArrowUpRight className="w-4 h-4" />
-          </a>
-          <p className="text-sm text-[#004070]/80">These five are our own concepts. The full portfolio has fourteen more projects.</p>
-        </div>
-      </div>
+      <div className="acts"><a className="button" href="/work/">See the full portfolio</a><p>These five are our own concepts. The full portfolio has fourteen more projects.</p></div>
     </section>
   )
 }

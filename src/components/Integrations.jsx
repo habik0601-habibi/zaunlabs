@@ -4,7 +4,6 @@ import {
   Database, Braces, Webhook,
   Bot, Workflow, Send,
   Slack, CreditCard, ChartColumn,
-  Sparkles,
 } from 'lucide-react'
 import { AnimatedBeam } from './ui/animated-beam'
 import { cn } from '../lib/utils'
@@ -36,8 +35,7 @@ const Node = forwardRef(({ icon: Icon, color, label, className }, ref) => (
     aria-label={label}
     className={cn(
       'z-10 flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-full',
-      'border border-blue-200/70 bg-white',
-      'shadow-[0_3px_16px_-5px_rgba(13,40,81,0.4)]',
+      'glass',
       'transition-transform duration-500 group-hover:scale-105',
       className,
     )}
@@ -144,43 +142,12 @@ export default function Integrations() {
   ]
 
   return (
-    <section
-      id="integrations"
-      className="relative overflow-hidden py-14 sm:py-20 md:py-28 border-t border-blue-100"
-      style={{
-        background:
-          'linear-gradient(180deg, #B8D8F8 0%, #F2F8FF 20%, #F2F8FF 76%, #D6ECFF 100%)',
-      }}
-    >
-      {/* Dot grid, fading out toward the section edges */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(13,40,81,0.16) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
-          maskImage: 'radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 78%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 78%)',
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Header */}
-        <div className="mx-auto mb-2 sm:mb-4 max-w-3xl space-y-3 sm:space-y-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50
-                          px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-[0.16em] text-blue-600">
-            <Sparkles className="h-3.5 w-3.5" /> Integrations
-          </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-blue-950 sm:text-4xl md:text-5xl">
-            We Handle All Integrations
-          </h2>
-          <p className="mx-auto max-w-xl text-base text-blue-800/70 sm:text-lg">
-            From intricate challenges to seamless execution — we wire your tools,
-            data, and automations straight into your site.
-          </p>
-        </div>
-
+    <section id="integrations" className="part integrations">
+      <div className="meet" data-at="meet">
+        <h2>It all meets in your site</h2>
+        <p className="lead">We handle all integrations: your tools, data, and automations, wired straight in.</p>
+      </div>
+      <div className="diagram" data-at="diagram">
         {/* Diagram */}
         <div
           ref={containerRef}
@@ -207,19 +174,19 @@ export default function Integrations() {
           {/* Hub — the Zaunlabs mark, in brand blue */}
           <div
             ref={hubRef}
+            data-at="hub"
             /* Footprint is fixed, so the mark is width-capped by the square.
                `logo_icon_blue.png` is the glyph alone — no wordmark — cropped
                from the 10k-wide logo.png and recoloured to the brand blue
                (#005498), since the shipped logo_blue.png is only 1024px and
                ~66% transparent padding. */
-            className="relative z-10 flex size-[72px] shrink-0 items-center justify-center rounded-xl
-                       border-4 border-blue-200/70 bg-white p-1.5
-                       shadow-[0_8px_26px_-10px_rgba(13,40,81,0.45)] md:size-[88px]"
+            className="relative z-10 flex size-[72px] shrink-0 items-center justify-center glass hub
+                       !rounded-[22px] p-[13px] md:size-[104px] md:p-[18px]"
           >
             <img
               src="/logo_icon_blue.png"
               alt="Zaunlabs"
-              className="h-full w-auto object-contain"
+              className="block h-full w-auto object-contain"
             />
             <Tick className="-left-[11px] -top-[11px]" />
             <Tick className="-right-[11px] -top-[11px]" />
@@ -250,17 +217,13 @@ export default function Integrations() {
               pulseLength={timings[i].pulseLength}
               curvature={0}
               pathColor="#7FA3CC"
-              pathWidth={1.6}
-              pathOpacity={0.4}
+              pathWidth={2.5}
+              pathOpacity={0.55}
               gradientStartColor="#2E7DF6"
               gradientStopColor="#5CC8FF"
             />
           ))}
         </div>
-
-        <p className="mt-2 text-center text-[11px] font-mono uppercase tracking-[0.16em] text-blue-400/80">
-          Hover to trace the flow
-        </p>
 
       </div>
     </section>

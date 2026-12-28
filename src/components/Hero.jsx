@@ -5,7 +5,7 @@ const Spline = lazy(() => import('@splinetool/react-spline'))
 const SCENE_BG   = '#C8E5F8'
 const OVERLAY_BG = '#CAE6F9'
 const SCENE_URL  = 'https://prod.spline.design/hRW5fb7fi5dByJ9T/scene.splinecode'
-const MOBILE_BREAKPOINT = 768 // matches Tailwind's `md`
+const MOBILE_BREAKPOINT = 940 // below this the text needs the whole width; Thread draws the mark there instead
 
 export default function Hero() {
   // Cubes are a heavy WebGL scene that never worked well as a touch surface
@@ -79,7 +79,7 @@ export default function Hero() {
     }
     const onResize = () => {
       const w = window.innerWidth, h = window.innerHeight
-      splineApp.setSize?.(w, h)
+      try { splineApp.setSize?.(w, h) } catch { return } // the scene isn't ready yet
       gl?.setPixelRatio?.(pixelRatio())
       gl?.setSize?.(w, h)
     }
@@ -126,8 +126,9 @@ export default function Hero() {
   return (
     <section
       id="home"
+      data-at="hero"
       className="relative w-full overflow-hidden"
-      style={{ height: '100vh', background: SCENE_BG }}
+      style={{ background: SCENE_BG }}
     >
 
       {/* ── SPLINE SCENE (desktop/tablet only — see isMobile above) ── */}
@@ -135,7 +136,7 @@ export default function Hero() {
         {isMobile ? (
           <div style={{
             width: '100%', height: '100%',
-            background: `linear-gradient(180deg, #B8D8F8 0%, ${SCENE_BG} 50%, #fff 100%)`,
+            background: `linear-gradient(${SCENE_BG}, #D6ECFF)`,
           }} />
         ) : (
           <Suspense
@@ -162,7 +163,7 @@ export default function Hero() {
         Height matches the navbar (64px) + a bit of clearance.
       */}
       <div
-        className="absolute top-0 left-0 right-0 pointer-events-none"
+        className="absolute top-0 left-0 right-0 pointer-events-none hidden min-[940px]:block"
         style={{ height: '90px', background: OVERLAY_BG, zIndex: 2 }}
         aria-hidden="true"
       />
@@ -173,7 +174,7 @@ export default function Hero() {
         Solid for first 75% of width, then fades to transparent so cube shows.
       */}
       <div
-        className="absolute inset-y-0 left-0 pointer-events-none w-full md:w-[62%]"
+        className="absolute inset-y-0 left-0 pointer-events-none hidden min-[940px]:block w-[62%]"
         style={{
           zIndex: 1,
           background: `linear-gradient(to right,
@@ -185,74 +186,31 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* ── CRISP HTML TEXT ── */}
-      <div
-        className="absolute inset-0 flex items-center"
-        style={{ zIndex: 3, pointerEvents: 'none' }}
-      >
-        <div className="w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-16">
-          <div className="max-w-[520px] pt-20 sm:pt-16">
-
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-5 sm:mb-6 rounded-full
-                            border border-blue-300/60 bg-white/55 backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full animate-pulse flex-shrink-0"
-                    style={{ background: '#005498' }} />
-              <span className="text-[11px] font-mono font-bold tracking-widest uppercase"
-                    style={{ color: '#005498' }}>
-                Web Dev · AI Automation
-              </span>
-            </div>
-
-            {/* Headline */}
-            <h1
-              className="font-extrabold leading-[1.07] tracking-tight mb-5"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', Inter, sans-serif",
-                fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
-                color: '#003366',
-              }}
-            >
-              Build smarter.<br />
-              <span style={{
-                background: 'linear-gradient(135deg, #005498 0%, #0077cc 55%, #00aaff 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}>
-                Ship faster.
-              </span>
-            </h1>
-
-            {/* Sub-copy */}
-            <p
-              className="leading-relaxed max-w-md"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', Inter, sans-serif",
-                fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)',
-                color: '#004070',
-                opacity: 0.8,
-              }}
-            >
-              Zaunlabs builds high-performance web apps and autonomous AI agents
-              that capture more leads, cut manual work, and launch in days — not months.
-            </p>
-
-          </div>
+      {/* ── TEXT ── (the mark is drawn by Thread on small screens, where there are no cubes) */}
+      <div className="part min-[940px]:!absolute inset-0 flex flex-col justify-center !z-[4] pointer-events-none">
+        <div className="mark" data-at="mark" />
+        <div className="max-w-[600px] min-[940px]:max-w-[min(600px,42vw)] pointer-events-auto">
+          {/* The words act out what they say: the first line stacks into place, the second shoots in and leaves a trail. */}
+          <h1 className="tagline">
+            <span className="stack"><b>Build</b> <b>smarter.</b></span>{' '}
+            <span className="shoot"><b>Ship</b> <b className="trail">faster.<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="0" x2="300" y1="0" y2="0"><stop stopColor="#005498" /><stop offset=".55" stopColor="#1f8fe0" /><stop offset="1" stopColor="#10B981" /></linearGradient></defs>
+              <path d="M5 16C70 7 180 3 295 7" pathLength="1" stroke="url(#trail)" /></svg></b></span>
+          </h1>
+          <p className="lead">
+            Zaunlabs builds high-performance web apps and autonomous AI agents
+            that capture more leads, cut manual work, and launch in days, not months.
+          </p>
+          <div className="acts"><a className="button" href="#contact">Start your project</a><a className="button clear" href="#work">Try our work</a></div>
         </div>
       </div>
 
-      {/* Bottom section fade */}
+      {/* Bottom fade into the page's own background */}
       <div
         className="absolute bottom-0 left-0 right-0 pointer-events-none"
-        style={{
-          height: '120px',
-          zIndex: 4,
-          background: 'linear-gradient(to bottom, transparent 0%, #D6ECFF 100%)',
-        }}
+        style={{ height: '200px', zIndex: 2, background: 'linear-gradient(to bottom, transparent 0%, #D6ECFF 92%)' }}
         aria-hidden="true"
       />
-
     </section>
   )
 }

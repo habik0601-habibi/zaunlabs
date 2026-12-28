@@ -15,8 +15,8 @@ export default function Navbar({ home = '' }) {
   const navLinks = [
     { name: 'Home',         href: `${home}#home` },
     { name: 'Work',         href: '/work/' },
-    { name: 'Process',      href: `${home}#process` },
     { name: 'Services',     href: `${home}#services` },
+    { name: 'Process',      href: `${home}#process` },
     { name: 'About',        href: `${home}#about` },
     { name: 'Testimonials', href: `${home}#testimonials` },
     { name: 'Contact',      href: `${home}#contact` },

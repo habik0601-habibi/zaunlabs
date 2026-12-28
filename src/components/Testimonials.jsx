@@ -1,42 +1,19 @@
 import React from 'react'
-import { AnimatedTestimonialGrid } from './ui/testimonial-2'
 
-/**
- * TESTIMONIALS SECTION
- * NOTE: The AnimatedTestimonialGrid takes an array of testimonials with imgSrc.
- */
+// PLACEHOLDER: stock portraits. Replace with real client photos and quotes when available.
+const PEOPLE = ['men/32', 'women/44', 'men/46', 'women/68', 'men/75', 'women/65', 'men/54']
+
 export default function Testimonials() {
-  // PLACEHOLDER — replace with real client photos and quotes when available.
-  // The AnimatedTestimonialGrid uses these images for the floating animation.
-  const placeholders = [
-    { imgSrc: 'https://randomuser.me/api/portraits/men/32.jpg', alt: 'Corporate Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/44.jpg', alt: 'Designer Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/46.jpg', alt: 'Entrepreneur Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/68.jpg', alt: 'Corporate Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/97.jpg', alt: 'Designer Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/90.jpg', alt: 'Entrepreneur Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/75.jpg', alt: 'Corporate Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/65.jpg', alt: 'Designer Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/54.jpg', alt: 'Entrepreneur Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/24.jpg', alt: 'Corporate Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/22.jpg', alt: 'Designer Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/12.jpg', alt: 'Entrepreneur Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/11.jpg', alt: 'Corporate Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/women/8.jpg', alt: 'Designer Client' },
-    { imgSrc: 'https://randomuser.me/api/portraits/men/5.jpg', alt: 'Entrepreneur Client' },
-  ]
-
   return (
-    <div id="testimonials" className="bg-[#f4f9ff] border-t border-[#D6ECFF]">
-      <AnimatedTestimonialGrid
-        testimonials={placeholders}
-        badgeText="Client Proof & Feedback"
-        title="Trusted by the businesses we've built for"
-        description="We ship high-performance web applications and autonomous AI workflows that capture leads and cut manual work. See what our partners have to say."
-        ctaText="See Our Work"
-        ctaHref="/work/"
-        className="text-[#003366]"
-      />
-    </div>
+    <section id="testimonials" className="part people">
+      <div className="pegs" data-at="pegs">
+        {PEOPLE.map((p, i) => <img key={p} data-peg src={`https://randomuser.me/api/portraits/${p}.jpg`} alt="" loading="lazy" style={{ '--i': i, '--lean': `${[-5, 3, -2, 4, -4, 2, 5][i]}deg` }} />)}
+      </div>
+      <div className="glass quote">
+      <h2>Trusted by the businesses we’ve built for</h2>
+      <p className="lead">We ship high-performance web applications and autonomous AI workflows that capture leads and cut manual work.</p>
+      <a className="link mt-4" href="/work/">See our work</a>
+      </div>
+    </section>
   )
 }
